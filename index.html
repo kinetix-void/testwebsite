@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Testwebsite – GitHub Pages</title>
+  <meta name="description" content="Eine moderne, responsive Testwebsite für GitHub Pages.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">Testwebsite</a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a href="#features">Funktionen</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#deploy">GitHub Pages</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Farbschema wechseln">
+        <span class="theme-icon-light" aria-hidden="true">☀️</span>
+        <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+        <span class="visually-hidden theme-label-light">Zu hellem Design wechseln</span>
+        <span class="visually-hidden theme-label-dark">Zu dunklem Design wechseln</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="badge">Statisch &amp; Schnell</p>
+      <h1>Bereit für GitHub Pages</h1>
+      <p class="lead">
+        Diese Testwebsite nutzt reines HTML, modernes CSS mit automatischem Hell-/Dunkel-Modus
+        und eine GitHub-Actions-Pipeline für das automatische Deployment.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">Interaktive Demo</a>
+        <a class="btn btn-secondary" href="#deploy">Deployment-Infos</a>
+      </div>
+    </section>
+
+    <section id="features" class="container section">
+      <h2>Eigenschaften</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Ohne Build-Schritt</h3>
+          <p>Reines HTML, CSS und JavaScript – läuft direkt im Browser und auf GitHub Pages.</p>
+        </article>
+        <article class="card">
+          <h3>Hell &amp; Dunkel</h3>
+          <p>Passt sich automatisch der Systemeinstellung an und lässt sich oben rechts umschalten.</p>
+        </article>
+        <article class="card">
+          <h3>Responsiv</h3>
+          <p>Flexibles Grid-Layout für Desktop, Tablet und Smartphone ohne externe Frameworks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" class="container section">
+      <h2>Kleine Interaktivitäts-Demo</h2>
+      <div class="card demo-box">
+        <p>Teste hier direkt, ob JavaScript nach dem Deployment sauber ausgeführt wird:</p>
+        <div class="demo-controls">
+          <button type="button" id="counter-btn" class="btn btn-primary">
+            Klicks: <span id="counter-value">0</span>
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy" class="container section">
+      <h2>GitHub Pages Setup</h2>
+      <div class="card">
+        <ol class="deploy-steps">
+          <li>Änderungen committen und auf <code>main</code> pushen.</li>
+          <li>Auf GitHub unter <strong>Settings &rarr; Pages</strong> als Source <strong>GitHub Actions</strong> auswählen.</li>
+          <li>Der Workflow <code>.github/workflows/pages.yml</code> baut und veröffentlicht die Seite automatisch.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Testwebsite &middot; Bereitgestellt über GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
